@@ -72,7 +72,7 @@ Décision des parcours : on peut essayer l'app sans compte, le compte est propos
 - Étant donné une soirée qui finit après minuit, quand je l'ajoute, alors je saisis la date du début de soirée.
 - Un utilisateur qui connaît l'app ajoute un concert de 3 artistes en moins de 30 secondes (mesuré en test).
 
-*Question pour l'architecture de l'information (#17) : un festival de plusieurs jours est-il un seul concert ou un concert par jour ?*
+*Décision de l'architecture de l'information : un festival est une seule entrée, avec une date de fin facultative et un jour facultatif par set (voir `docs/ux/architecture-information.md`).*
 
 ### US-05 — Retrouver ses artistes et lieux pendant la saisie
 **En tant que** Thomas, **je veux** que l'app me propose les artistes et lieux que j'ai déjà saisis,
