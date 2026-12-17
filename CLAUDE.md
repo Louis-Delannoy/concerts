@@ -17,6 +17,9 @@ il veut pratiquer tout le workflow produit (PO, PM, UX/UI, design system, dev).
 - Une phase ne commence que lorsque la précédente est validée (voir `docs/process.md`).
 - Chaque livrable = une issue GitHub, une branche, une pull request. Louis valide en fusionnant.
 - Ne jamais fusionner une PR soi-même. Ne jamais pousser directement sur `main`.
+- Dans les PR, lier l'issue avec un mot-clé anglais (`Closes #12`) : GitHub ne reconnaît pas « Ferme ».
+- Éviter d'empiler les PR : au plus 2 PR ouvertes à la fois, à fusionner au fil de l'eau.
+- Un document validé passe de « Statut : proposé » à « accepté » dans la PR elle-même, avant fusion.
 - Une décision structurante = un ADR dans `docs/tech/adr/` (ou `docs/produit/decisions/` pour le produit).
 - Le dépôt est **public** : aucune donnée personnelle (emails, vraies listes de concerts d'utilisateurs, secrets).
 

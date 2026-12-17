@@ -1,6 +1,6 @@
 # Périmètre du MVP et indicateurs de succès
 
-- Statut : proposé
+- Statut : accepté (fusion de la PR, 17/12/2026)
 - Date : 2026-12-17
 - Méthodes : *user story mapping* (Jeff Patton) pour voir le parcours complet,
   MoSCoW (Must / Should / Could / Won't) pour trancher.

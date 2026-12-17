@@ -1,6 +1,6 @@
 # ADR 0001 — Le dépôt git comme source de vérité, GitHub Projects pour le suivi
 
-- Statut : proposé
+- Statut : accepté (fusion de la PR, 17/12/2026)
 - Date : 2026-12-17
 
 ## Contexte

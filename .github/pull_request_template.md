@@ -1,6 +1,6 @@
 ## Ce que contient cette PR
 
-Ferme #
+Closes #
 
 ## Ce qu'il faut relire
 
