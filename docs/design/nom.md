@@ -32,6 +32,7 @@ Mots de départ de Louis : *mosh, pit, pogo, heavy, connection*.
 | Tales from the Pit | Louis | Évocateur | L'idée d'histoires à raconter colle à la promesse. | Long, difficile à écrire après l'avoir entendu, marqué metal. |
 | Rappel | Claude | Détourné | Double sens : le rappel du public et se rappeler. Français, 2 syllabes, tous styles. | Mot courant, domaines principaux pris, confusion avec les apps de rappels. |
 | Carnet de fosse | Claude | Descriptif | Reprend « carnet » du glossaire, français, parlant. | 4 syllabes ; « fosse » parle moins aux clubbeurs. |
+| Pitstales | Louis, après coup | Inventé | « Pit » est moins marqué que « mosh ». Domaines libres. | Se lit « pit stales » (*stale* : rassis), pluriel ambigu, difficile à écrire après l'avoir entendu. |
 
 ## Disponibilité des domaines
 
@@ -46,7 +47,7 @@ Vérifiée le 17/12/2026 auprès des registres (RDAP). Libre ne veut pas dire r�
 
 ## Décision
 
-**Moshstory**, choisi par Louis.
+**Moshstory**, choisi par Louis. Pitstales, proposé ensuite pour être plus ouvert, a été écarté : il gagne peu en ouverture et perd beaucoup en lisibilité. L'ouverture passe par la signature.
 
 **Pourquoi** : il dit en un mot ce que l'app garde, des histoires vécues dans la fosse. Il est inventé, donc
 distinctif et protégeable, et tous ses domaines sont libres. Il correspond aux deux premiers personas (Thomas et Hugo, metal).
