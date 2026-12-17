@@ -1,6 +1,6 @@
 # Benchmark
 
-- Statut : proposé
+- Statut : accepté (positionnement), test en main à faire
 - Date : 2026-12-17
 - Méthode : recherche documentaire (fiches App Store, sites des éditeurs, presse), grille de critères
   tirée des personas et des principes produit. À compléter par un test en main (voir en bas).
@@ -66,7 +66,30 @@ partage d'une image récapitulative. Une app qui n'a pas ça paraîtra incomplè
    pensé pour le rock. Les DJ sets et soirées en club sont probablement mal couverts. À vérifier.
 4. **Ouvert à tous, sans payer pour ses souvenirs** : web et mobile, pas de limite de photos ni de pub.
 
-## Positionnement à trancher
+## Ce qui est payant
+
+Presque toutes les apps ont un niveau gratuit, mais presque toutes font payer quelque chose (modèle *freemium*).
+
+| App | Gratuit | Payant | Prix indiqué |
+|-----|---------|--------|--------------|
+| Gigvault | Concerts illimités, 2 photos par concert | Vidéos, plus de photos, stats avancées, carte | ≈ 3 $/mois |
+| Concerts Remembered | L'essentiel | « Concert Mode », alertes au-delà de 5 artistes | ≈ 6 $/mois ou 30 $/an * |
+| Gigs | Usage de base | Photos illimitées, import, export, stats avancées | 3 $/mois ou 20 $/an |
+| Encore | 10 concerts seulement | Tout au-delà | 10 $/an ou 26 $ à vie |
+| Gigography | — | L'app, puis chaque module de stats | 2 $, puis 3 $ par module |
+| Concert Archives | Avec publicité | Offres sans pub, plus de fonctions | 4 à 9 $/mois * |
+| HearHear | Tout, apparemment | Aucun achat mentionné | Gratuit |
+| Setlist.fm, Bandsintown, Songkick | Tout | Rien côté utilisateur (billetterie, pub) | Gratuit |
+
+\* Prix rapportés par des concurrents, non vérifiés sur la page officielle.
+
+**Ce qu'on en retient.** On fait surtout payer le stockage des photos et vidéos, les statistiques avancées
+et l'import. Stocker des médias coûte réellement de l'argent : promettre « sans limite » suppose probablement
+de ne pas héberger les médias soi-même (les laisser sur le téléphone ou dans le cloud de l'utilisateur).
+À trancher en phase 6. Et « gratuit » ne distingue pas, puisque tout le monde a un niveau gratuit.
+Ce qui peut distinguer, c'est **rien de bloqué sur ses propres souvenirs**.
+
+## Positionnement
 
 Il faut choisir **un** angle principal. Les autres deviennent des qualités, pas la promesse.
 
@@ -81,6 +104,11 @@ Il faut choisir **un** angle principal. Les autres deviennent des qualités, pas
 (« retrouver en quelques secondes ») et du besoin n°1, et c'est l'angle que les concurrents ne prennent pas.
 Mais Thomas reste le persona principal : sans saisie rapide (A), il n'y aura rien à retrouver.
 La saisie rapide est donc une condition, pas la promesse.
+
+**Décision (Louis, 17/12/2026) : B comme promesse, D comme principe.**
+
+> Retrouve n'importe quel concert en quelques secondes, pendant qu'on en parle.
+> Et rien n'est jamais bloqué sur tes propres souvenirs.
 
 ## Ce qu'on reprend, ce qu'on évite
 
