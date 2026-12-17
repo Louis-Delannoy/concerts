@@ -47,6 +47,11 @@ Reporté, avec la phase où on le traitera :
 
 > Louis peut expliquer le produit en deux phrases : quoi, pour qui, pourquoi.
 
+La réponse de Louis :
+
+> « Une app pour tous les fans de musiques live qui permet de rentrer, retrouver ses concerts en quelques secondes.
+> Retrouvez également vos stats, graphiques… »
+
 ## Rétrospective
 
 Format « ce qui a marché, ce qui a coincé, ce qu'on change ».
