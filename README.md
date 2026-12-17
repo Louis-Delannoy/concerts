@@ -1,4 +1,4 @@
-# Concerts
+# Moshstory
 
 Application web pour garder la trace des concerts qu'on a vus et de ceux qu'on va voir.
 
