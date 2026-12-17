@@ -47,6 +47,14 @@ Reporté, avec la phase où on le traitera :
 
 > Louis peut expliquer le produit en deux phrases : quoi, pour qui, pourquoi.
 
+La réponse de Louis, sans relire la fiche vision :
+
+> « Une app pour retrouver tous ses concerts en quelques secondes. »
+
+**Analyse.** Le *quoi* est net, et c'est exactement la promesse B du positionnement : la vision est intégrée.
+Il manque le *pour qui* (les fans qui vont souvent en concert, tous styles) et le *pourquoi nous*
+(sans effort, et rien de bloqué sur ses souvenirs). Une seconde phrase est attendue pour valider le critère.
+
 ## Rétrospective
 
 Format « ce qui a marché, ce qui a coincé, ce qu'on change ».
