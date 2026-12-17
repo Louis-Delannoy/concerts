@@ -52,6 +52,9 @@ La réponse de Louis :
 > « Une app pour tous les fans de musiques live qui permet de rentrer, retrouver ses concerts en quelques secondes.
 > Retrouvez également vos stats, graphiques… »
 
+**Décision (Louis, 17/12/2026)** : les statistiques restent en Should dans le MVP.
+Elles sont un plus apprécié, pas le cœur de la promesse.
+
 ## Rétrospective
 
 Format « ce qui a marché, ce qui a coincé, ce qu'on change ».
