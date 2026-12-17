@@ -11,3 +11,5 @@ On les revoit à chaque fois qu'on fixe un périmètre (MVP, puis versions suiva
 | Être alerté des concerts à venir de ses groupes | Atelier vision | À discuter |
 | Récupérer la setlist automatiquement (Setlist.fm) | Atelier vision (Louis utilise Setlist.fm) | À discuter au MVP (#5) |
 | Importer ses concerts depuis un tableur | Prototype v0 | À discuter au MVP (#5) |
+| Suivre ses dépenses en billets | Atelier personas (Inès : billets plus chers) | À discuter |
+| Noter l'horaire de passage d'un set | Atelier personas (Inès : sets de nuit) | À discuter |
