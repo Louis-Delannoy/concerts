@@ -1,6 +1,6 @@
 # Personas
 
-- Statut : proposé — **proto-personas**, à valider par des entretiens (#10)
+- Statut : accepté comme **proto-personas**, à valider par des entretiens (#10)
 - Date : 2026-12-17
 - Méthode : proto-personas (Lean UX, Jeff Gothelf). Ils sont construits à partir de ce que Louis sait
   de personnes réelles de son entourage. Ce sont des hypothèses, pas des faits établis.

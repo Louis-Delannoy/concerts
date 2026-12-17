@@ -1,6 +1,6 @@
 # Fiche vision
 
-- Statut : proposé
+- Statut : accepté (fusion de la PR, 17/12/2026)
 - Date : 2026-12-17
 - Méthode : *Product Vision Board* (Roman Pichler) et *elevator pitch* (Geoffrey Moore)
 
