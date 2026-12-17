@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes concerts</title>
+<meta name="claude:search" content="Un carnet de concerts personnel : le classement des artistes vus en live, avec leurs points et la liste des concerts, et le fil des concerts passés et à venir. On ajoute un concert avec sa programmation, on indique quelle part de chaque set on a vue, on le note d'une couleur d'appréciation et on filtre par artiste ou par appréciation. Le style rappelle un mur de billets et de bracelets de festival, en caractères condensés sur fond sombre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, a fan's logbook
+   IDEA the wall of ticket stubs and festival wristbands
+   PICTURE the artist leaderboard: score bars with each gig as a coloured stub
+   COLOUR night #121110 / bone #f1ede4, ink bone / black, the sheet's 5 rating colours as stubs, stage red accent
+   TYPE Big Shoulders Display 900 + Barlow
+   LAYOUT title + figures band, tabs, full-width list; phone: stacked rows */
+:root{color-scheme:light dark;--bg:light-dark(#f1ede4,#121110);--panel:light-dark(#fffdf8,#1c1a18);--ink:light-dark(#151312,#f1ede4);--mute:light-dark(#6b645b,#a39b90);--line:light-dark(#d9d2c5,#34302b);--acc:#e5322d;--bar:light-dark(#151312,#f1ede4);
+--g:#92d050;--r:#ff3b30;--y:#ffe23a;--s:#c8c8c8;--o:#c55a11}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(4vw,16px);max-width:1240px;margin-inline:auto}
+h1,h2,.num{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,64px)}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-block:28px 18px;border-bottom:4px solid var(--ink)}
+.figs{display:flex;flex-wrap:wrap;gap:8px 28px}
+.figs div{display:grid}
+.figs .num{font-size:clamp(28px,4vw,40px)}
+.figs span{color:var(--mute);font-size:14px}
+.figs .warn{color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:14px}
+.tab{font:700 22px "Big Shoulders Display",Impact,sans-serif;background:none;border:0;color:var(--mute);padding:8px 4px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.grow{flex:1}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+#q{width:min(320px,100%)}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:var(--acc);border-color:var(--acc);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:14px}
+.lg{display:inline-flex;align-items:center;gap:8px;font:500 14px Barlow,sans-serif;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 12px 6px 8px;min-height:36px;cursor:pointer}
+.lg i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.lg[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rows{list-style:none;margin:0;padding:0 0 64px}
+.ar{display:grid;grid-template-columns:3ch minmax(9em,15em) 4.2em minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rk{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.an{font-weight:600;overflow-wrap:anywhere}
+.an small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.sc{font:900 26px "Big Shoulders Display",Impact,sans-serif;text-align:right;white-space:nowrap}
+.trk{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.stub{display:inline-flex;align-items:center;font-size:13px;line-height:1.2;padding:4px 8px;border-radius:3px;background:var(--panel);border:1px solid var(--line);color:var(--ink);white-space:nowrap;cursor:pointer}
+.stub.tg-g,.stub.tg-y,.stub.tg-s{color:#151312;border-color:transparent}
+.stub.tg-r,.stub.tg-o{color:#fff;border-color:transparent}
+.stub.up{border:1px dashed var(--ink);background:none}
+.stub b{font-weight:600;margin-left:4px;opacity:.75}
+.tg-g{background:var(--g)}.tg-r{background:var(--r)}.tg-y{background:var(--y)}.tg-s{background:var(--s)}.tg-o{background:var(--o)}
+.stub.up.tg-g,.stub.up.tg-r,.stub.up.tg-y,.stub.up.tg-s,.stub.up.tg-o{border-style:dashed}
+.meter{grid-column:2/-1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--bar)}
+.yr{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 18px;border-top:4px solid var(--ink);padding-top:10px;margin-top:22px}
+.yr h2{font-size:clamp(34px,5vw,48px)}
+.yr.up h2{color:var(--acc)}
+.cs{display:grid;gap:10px}
+.cc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.cc:hover{border-color:var(--ink)}
+.cc h3{margin:0 0 2px;font:700 22px "Big Shoulders Display",Impact,sans-serif}
+.cc p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.empty{padding:40px 0;color:var(--mute)}
+dialog{border:0;border-radius:10px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.dlg{display:grid;gap:14px;padding:20px}
+.dlg h2{font-size:32px}
+.f3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.lu{display:grid;gap:6px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) 12.5em 11em 44px;gap:6px}
+.x{background:none;border:1px solid var(--line);border-radius:6px;color:var(--mute);font-size:20px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;position:sticky;bottom:0;background:var(--panel);padding:12px 20px;border-top:1px solid var(--line)}
+.acts div{display:flex;gap:8px;flex-wrap:wrap}
+details summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px}
+textarea{width:100%;min-height:110px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 12px 10px 16px;display:none;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
+#toast button{background:none;border:1px solid var(--bg);color:var(--bg);border-radius:6px;min-height:36px;padding:0 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
+#status{color:var(--mute);padding:24px 0}
+@media(max-width:700px){.ar{grid-template-columns:3ch minmax(0,1fr) 3.6em}.trk{grid-column:2/-1}.yr{grid-template-columns:1fr}.f3{grid-template-columns:1fr 1fr}.f3 label:first-child{grid-column:1/-1}.lr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.lr input{grid-column:1/3}.lr .x{grid-column:3;grid-row:1}.lr select{grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<div class="band">
+<header>
+ <h1>Mes concerts</h1>
+ <div class="figs" id="figs"></div>
+</header>
+<nav>
+ <button class="tab" id="t-artistes" role="tab" aria-selected="true">Artistes</button>
+ <button class="tab" id="t-concerts" role="tab" aria-selected="false">Concerts</button>
+ <span class="grow"></span>
+ <input id="q" type="search" placeholder="Chercher un artiste ou un concert" aria-label="Chercher">
+ <button class="btn" id="add">+ Concert</button>
+</nav>
+<div class="legend" id="legend"></div>
+<div id="status">Chargement…</div>
+<ul class="rows" id="view"></ul>
+</div>
+
+<dialog id="dlg">
+<form class="dlg" id="form" method="dialog">
+ <h2 id="dlgT">Nouveau concert</h2>
+ <div class="f3">
+  <label>Concert ou festival<input id="fName" required placeholder="Hellfest"></label>
+  <label>Année<input id="fYear" type="number" min="1950" max="2100" placeholder="2026"></label>
+  <label>Date précise<input id="fDate" type="date"></label>
+ </div>
+ <label>Ville ou salle<input id="fCity" placeholder="Clisson"></label>
+ <div>
+  <label style="margin-bottom:6px">Programmation</label>
+  <div class="lu" id="lu"></div>
+  <p style="margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" id="addRow">+ Artiste</button></p>
+  <details style="margin-top:8px"><summary>Coller une liste d'artistes (un par ligne)</summary>
+   <textarea id="bulk" placeholder="Gojira&#10;Knocked Loose&#10;Landmvrks"></textarea>
+   <button type="button" class="btn ghost" id="bulkGo">Ajouter ces artistes</button>
+  </details>
+ </div>
+ <datalist id="known"></datalist>
+</form>
+<div class="acts">
+ <button type="button" class="btn ghost" id="del">Supprimer</button>
+ <div><button type="button" class="btn ghost" id="cancel">Annuler</button><button type="button" class="btn" id="save">Enregistrer</button></div>
+</div>
+</dialog>
+<div id="toast" role="status"><span id="toastT"></span><button id="toastB">Annuler</button></div>
+
+<script>
+{
+const TAGS=[["g","Super en live"],["r","Concert excellent"],["y","Performance excellente"],["s","Son dégueu"],["o","Nul / 20"]];
+const TAGN=Object.fromEntries(TAGS);
+const PTS=[1,0.75,0.5,0.25,0];
+const PTSN={1:"Vu en entier",0.75:"Vu aux trois quarts",0.5:"Vu à moitié",0.25:"Vu un quart",0:"Pas compté"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>(Math.round(n*100)/100).toLocaleString("fr-FR");
+const key=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+const now=new Date();
+const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+let concerts=[],tab="artistes",filt=null,db=null,editing=null,armed=false,undo=null;
+
+const isUp=c=>c.date?c.date>=today:(c.year?c.year>now.getFullYear():false);
+const label=c=>c.name+(c.year?" "+c.year:"");
+const sortKey=c=>(c.date||(c.year?c.year+"-00":"0000"));
+
+function artists(){
+ const m=new Map();
+ for(const c of concerts)for(const s of c.sets||[]){
+  if(!s.artist||!s.artist.trim())continue;
+  const k=key(s.artist);let a=m.get(k);
+  if(!a){a={name:s.artist.trim(),score:0,n:0,up:0,gigs:[]};m.set(k,a)}
+  const up=isUp(c);
+  if(up)a.up++;else{a.score+=+s.pts||0;a.n++}
+  a.gigs.push({c,s,up});
+ }
+ for(const a of m.values())a.gigs.sort((x,y)=>sortKey(x.c).localeCompare(sortKey(y.c)));
+ return [...m.values()].sort((x,y)=>y.score-x.score||y.n-x.n||x.name.localeCompare(y.name,"fr"));
+}
+
+function stub(g){
+ const t=g.s.tag?` tg-${g.s.tag}`:"";const p=+g.s.pts;
+ const ttl=label(g.c)+(g.s.tag?" · "+TAGN[g.s.tag]:"")+(p!==1?` · ${PTSN[p]||fmt(p)+" pt"}`:"")+(g.up?" · à venir":"");
+ return `<span class="stub${t}${g.up?" up":""}" data-id="${esc(g.c.id)}" title="${esc(ttl)}">${esc(label(g.c))}${p!==1?`<b>${fmt(p)}</b>`:""}</span>`;
+}
+
+function render(){
+ const all=artists(),q=key($("q").value||"");
+ const past=concerts.filter(c=>!isUp(c)),up=concerts.filter(isUp);
+ const total=all.reduce((s,a)=>s+a.score,0);
+ const sets=past.reduce((s,c)=>s+(c.sets||[]).length,0);
+ $("figs").innerHTML=[[fmt(total),"points"],[all.length,"artistes"],[past.length,"concerts"],[sets,"sets vus"],[up.length,"à venir",up.length?"warn":""]]
+  .map(([n,l,c])=>`<div><span class="num ${c||""}">${n}</span><span>${l}</span></div>`).join("");
+ $("legend").innerHTML=TAGS.map(([k,n])=>`<button class="lg" data-tag="${k}" aria-pressed="${filt===k}"><i class="tg-${k}"></i>${n}</button>`).join("");
+ $("known").innerHTML=all.map(a=>`<option value="${esc(a.name)}">`).join("");
+ const v=$("view");
+ if(tab==="artistes"){
+  let list=all.map((a,i)=>({...a,rk:i+1}));
+  if(q)list=list.filter(a=>key(a.name).includes(q)||a.gigs.some(g=>key(label(g.c)).includes(q)));
+  if(filt)list=list.filter(a=>a.gigs.some(g=>g.s.tag===filt));
+  const max=Math.max(1,...all.map(a=>a.score));
+  v.innerHTML=list.length?list.map(a=>`<li class="ar"><span class="rk">${a.rk}</span><span class="an">${esc(a.name)}<small>${a.n} concert${a.n>1?"s":""}${a.up?` · ${a.up} à venir`:""}</small></span><span class="sc">${fmt(a.score)}</span><span class="trk">${a.gigs.map(stub).join("")}</span><span class="meter"><i style="width:${a.score/max*100}%"></i></span></li>`).join(""):`<li class="empty">${concerts.length?"Aucun artiste ne correspond.":"Aucun concert pour l'instant. Ajoute le premier avec « + Concert »."}</li>`;
+ }else{
+  let list=concerts.slice();
+  if(q)list=list.filter(c=>key(label(c)+" "+(c.city||"")).includes(q)||(c.sets||[]).some(s=>key(s.artist||"").includes(q)));
+  if(filt)list=list.filter(c=>(c.sets||[]).some(s=>s.tag===filt));
+  const ups=list.filter(isUp).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
+  const groups=new Map();
+  for(const c of list.filter(c=>!isUp(c)).sort((a,b)=>sortKey(b).localeCompare(sortKey(a))||a.name.localeCompare(b.name,"fr"))){const y=c.year||"Sans année";if(!groups.has(y))groups.set(y,[]);groups.get(y).push(c)}
+  const card=c=>{const d=c.date?new Date(c.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):(c.year||"");const n=(c.sets||[]).length;
+   return `<button class="cc" data-id="${esc(c.id)}"><h3>${esc(c.name)}</h3><p>${esc([d,c.city,n+" artiste"+(n>1?"s":"")].filter(Boolean).join(" · "))}</p><span class="trk">${(c.sets||[]).map(s=>`<span class="stub${s.tag?" tg-"+s.tag:""}${isUp(c)?" up":""}">${esc(s.artist)}${+s.pts!==1?`<b>${fmt(+s.pts)}</b>`:""}</span>`).join("")}</span></button>`};
+  let h="";
+  if(ups.length)h+=`<li class="yr up"><h2>À venir</h2><div class="cs">${ups.map(card).join("")}</div></li>`;
+  for(const [y,cs] of groups)h+=`<li class="yr"><h2>${esc(y)}</h2><div class="cs">${cs.map(card).join("")}</div></li>`;
+  v.innerHTML=h||`<li class="empty">Aucun concert ne correspond.</li>`;
+ }
+}
+
+function setTab(t){tab=t;$("t-artistes").setAttribute("aria-selected",t==="artistes");$("t-concerts").setAttribute("aria-selected",t==="concerts");if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);render()}
+
+function row(s={artist:"",pts:1,tag:""}){
+ const d=document.createElement("div");d.className="lr";
+ d.innerHTML=`<input list="known" placeholder="Artiste" aria-label="Artiste"><select aria-label="Part du set vue">${PTS.map(p=>`<option value="${p}">${PTSN[p]} (${fmt(p)})</option>`).join("")}</select><select class="tagsel" aria-label="Appréciation"><option value="">Sans appréciation</option>${TAGS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select><button type="button" class="x" aria-label="Retirer">×</button>`;
+ d.children[0].value=s.artist||"";d.children[1].value=String(+s.pts);d.children[2].value=s.tag||"";
+ d.children[3].onclick=()=>d.remove();
+ $("lu").append(d);return d;
+}
+
+function open(c){
+ editing=c||null;armed=false;$("del").textContent="Supprimer";$("del").style.display=c?"":"none";
+ $("dlgT").textContent=c?"Modifier le concert":"Nouveau concert";
+ $("fName").value=c?.name||"";$("fYear").value=c?.year||"";$("fDate").value=c?.date||"";$("fCity").value=c?.city||"";
+ $("lu").innerHTML="";$("bulk").value="";
+ (c?.sets?.length?c.sets:[{artist:"",pts:1,tag:""}]).forEach(s=>row(s));
+ $("dlg").showModal();
+}
+
+function toast(t,fn){$("toastT").textContent=t;undo=fn;$("toastB").style.display=fn?"":"none";$("toast").style.display="flex";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",6000)}
+
+async function save(){
+ const name=$("fName").value.trim();if(!name){$("fName").focus();return}
+ let year=parseInt($("fYear").value)||null;const date=$("fDate").value||"";
+ if(date)year=+date.slice(0,4);
+ const sets=[...$("lu").children].map(r=>({artist:r.children[0].value.trim(),pts:+r.children[1].value,tag:r.children[2].value})).filter(s=>s.artist);
+ const id=editing?.id||(name+"-"+(year||"x")).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,6);
+ const data={name,year,date,city:$("fCity").value.trim(),sets,updated:Date.now()};
+ try{await db.collection("concerts").doc(id).set(data);$("dlg").close();toast(editing?"Concert modifié":"Concert ajouté")}
+ catch(e){toast("Enregistrement impossible : "+(e?.message||e))}
+}
+
+async function del(){
+ if(!armed){armed=true;$("del").textContent="Confirmer la suppression";$("del").classList.add("danger");return}
+ const c=editing,{id,...data}=c;
+ try{await db.collection("concerts").doc(id).delete();$("dlg").close();
+  toast(`« ${label(c)} » supprimé`,async()=>{await db.collection("concerts").doc(id).set(data);toast("Concert restauré")})}
+ catch(e){toast("Suppression impossible : "+(e?.message||e))}
+}
+
+$("t-artistes").onclick=()=>setTab("artistes");
+$("t-concerts").onclick=()=>setTab("concerts");
+$("q").oninput=render;
+$("legend").onclick=e=>{const b=e.target.closest(".lg");if(!b)return;filt=filt===b.dataset.tag?null:b.dataset.tag;render()};
+$("view").onclick=e=>{const el=e.target.closest("[data-id]");if(!el||!db)return;const c=concerts.find(x=>x.id===el.dataset.id);if(c)open(c)};
+$("add").onclick=()=>{if(db)open(null)};
+$("addRow").onclick=()=>row().children[0].focus();
+$("bulkGo").onclick=()=>{for(const l of $("bulk").value.split(/\n/).map(s=>s.trim()).filter(Boolean)){const last=$("lu").lastElementChild;if(last&&!last.children[0].value.trim())last.remove();row({artist:l,pts:1,tag:""})}$("bulk").value=""};
+$("save").onclick=save;$("del").onclick=del;$("cancel").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("close",()=>$("del").classList.remove("danger"));
+$("form").onsubmit=e=>{e.preventDefault();save()};
+$("toastB").onclick=()=>{const f=undo;undo=null;$("toast").style.display="none";f&&f()};
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="artistes"||h==="concerts")setTab(h)});
+{const h=location.hash.slice(1);if(h==="concerts")tab="concerts";$("t-artistes").setAttribute("aria-selected",tab==="artistes");$("t-concerts").setAttribute("aria-selected",tab==="concerts")}
+render();
+
+(async()=>{
+ const timer=setTimeout(()=>{$("status").textContent="Le chargement prend du temps… vérifie que tu es connecté à claude.ai."},10000);
+ db=window.claude?await window.claude.use("db"):null;
+ if(!db){clearTimeout(timer);$("status").textContent="Base de données indisponible : connecte-toi à claude.ai pour voir et modifier tes concerts.";return}
+ db.collection("concerts").onSnapshot(snap=>{
+  clearTimeout(timer);$("status").style.display="none";
+  concerts=snap.docs.map(d=>({id:d.id,...d.data()}));render();
+ },err=>{clearTimeout(timer);$("status").textContent="Erreur de chargement : "+(err?.message||err)});
+})();
+}
+</script>
+</body>
+</html>
