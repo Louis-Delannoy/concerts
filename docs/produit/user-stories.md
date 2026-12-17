@@ -1,6 +1,6 @@
 # User stories du MVP
 
-- Statut : proposé
+- Statut : accepté (fusion de la PR #21)
 - Date : 2026-12-17
 - Source : [périmètre du MVP](mvp.md) (Must et Should), [personas](personas.md)
 - Méthode : format Connextra (« En tant que… je veux… afin de… »), critères d'acceptation
@@ -49,7 +49,7 @@ et à Louis pour valider. Les estimations (complexité) viendront en phase 7, av
 - Étant donné un compte créé, quand l'utilisateur arrive dans l'app, alors il voit tout de suite comment ajouter son premier concert ou importer son tableur.
 
 *La méthode de connexion (mot de passe, lien par email, compte Google…) sera choisie en phase 6.
-Faut-il un compte dès le premier usage ? Question tranchée dans les parcours (#16).*
+Décision des parcours : on peut essayer l'app sans compte, le compte est proposé ensuite (voir `docs/ux/parcours.md`, P1 et P6).*
 
 ### US-02 — Retrouver ses données sur un autre appareil
 **En tant que** Thomas, **je veux** retrouver mon carnet sur mon téléphone et mon ordinateur,
@@ -138,7 +138,7 @@ Faut-il un compte dès le premier usage ? Question tranchée dans les parcours (
 - Les lignes qui posent problème sont signalées, sans bloquer les autres.
 - Les artistes et lieux importés alimentent les propositions de saisie (US-05).
 
-*Le tableur de Louis est organisé par artiste et non par concert : le format attendu sera précisé dans les parcours (#16).*
+*Décision des parcours : le format attendu est une ligne par set (date, lieu, ville, artiste, appréciation, part vue), avec un modèle téléchargeable. Un tableur organisé par artiste devra être converti une fois (voir `docs/ux/parcours.md`, P5).*
 
 ### US-14 — Exporter toutes ses données
 **En tant qu'**utilisateur, **je veux** télécharger toutes mes données, **afin de** pouvoir partir quand je veux.

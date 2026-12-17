@@ -19,7 +19,7 @@ il veut pratiquer tout le workflow produit (PO, PM, UX/UI, design system, dev).
 - Ne jamais fusionner une PR soi-même. Ne jamais pousser directement sur `main`.
 - Dans les PR, lier l'issue avec un mot-clé anglais (`Closes #12`) : GitHub ne reconnaît pas « Ferme ».
 - Éviter d'empiler les PR : au plus 2 PR ouvertes à la fois, à fusionner au fil de l'eau.
-- Un document validé passe de « Statut : proposé » à « accepté » dans la PR elle-même, avant fusion.
+- Un document soumis en PR porte le statut « accepté à la fusion de la PR » : fusionner vaut acceptation. Pendant la relecture, la PR fait foi.
 - Une décision structurante = un ADR dans `docs/tech/adr/` (ou `docs/produit/decisions/` pour le produit).
 - Le dépôt est **public** : aucune donnée personnelle (emails, vraies listes de concerts d'utilisateurs, secrets).
 
