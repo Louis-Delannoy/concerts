@@ -1,3 +1,5 @@
 # Design
 
-Identité, charte graphique, design system et liens vers les artifacts Claude Design (phases 3 à 5).
+Identité, charte, design system et maquettes (phases 3 à 5). Les fichiers de design vivent dans Claude Design (ADR 0002).
+
+- [Nom de l'app](nom.md)
