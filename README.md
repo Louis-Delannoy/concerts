@@ -17,6 +17,6 @@ du cadrage au déploiement. Le processus est décrit dans [`docs/process.md`](do
 |---------|---------|
 | [`docs/produit`](docs/produit) | Vision, personas, benchmark, user stories |
 | [`docs/ux`](docs/ux) | Parcours, architecture de l'information, wireframes |
-| [`docs/design`](docs/design) | Identité, charte, design system, liens Figma |
+| [`docs/design`](docs/design) | Identité, charte, design system, liens Claude Design |
 | [`docs/tech`](docs/tech) | Architecture et décisions techniques (ADR) |
 | [`legacy/artifact-v0`](legacy/artifact-v0) | Premier prototype, référence fonctionnelle |

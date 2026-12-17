@@ -31,7 +31,7 @@ il veut pratiquer tout le workflow produit (PO, PM, UX/UI, design system, dev).
 - `docs/process.md` : phases, critères de sortie, suivi.
 - `docs/produit/` : vision, personas, benchmark, user stories, périmètre MVP.
 - `docs/ux/` : parcours, architecture de l'information, wireframes.
-- `docs/design/` : identité, charte, design system, liens Figma.
+- `docs/design/` : identité, charte, design system, liens vers les artifacts Claude Design (ADR 0002 : pas de Figma).
 - `docs/tech/` : architecture, ADR.
 - `legacy/artifact-v0/` : premier prototype (artifact claude.ai, décembre 2026). Référence fonctionnelle, pas une base de code.
 

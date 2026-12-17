@@ -10,7 +10,7 @@ pour des écrans qu'on ne connaît pas encore.
 | 1 | Cadrage | PO / PM | Fiche vision, personas, benchmark, périmètre MVP, indicateurs de succès | Louis peut expliquer en 2 phrases quoi, pour qui, pourquoi |
 | 2 | UX | UX designer | User stories priorisées, parcours, architecture de l'information, wireframes basse fidélité | Chaque story du MVP a un parcours et un écran |
 | 3 | Identité | Directeur artistique | Nom, positionnement, moodboard, logo, charte (couleurs, typo, ton) | Charte validée, testée sur 2 wireframes |
-| 4 | Design system | UI designer | Tokens (couleurs, typo, espacements, clair/sombre), composants Figma documentés | Tous les composants des wireframes existent |
+| 4 | Design system | UI designer | Tokens (couleurs, typo, espacements, clair/sombre), composants documentés (Claude Design) | Tous les composants des wireframes existent |
 | 5 | Maquettes | UI designer | Écrans haute fidélité, prototype cliquable, retours de 2-3 testeurs | Retours de test traités |
 | 6 | Architecture | Tech lead | Stack, hébergement, auth, modèle de données, RGPD, CI — en ADR | ADR validés, dépôt de code initialisé |
 | 7 | Dev MVP | Dev | Sprints, tests, mise en ligne bêta | Stories du MVP livrées et en ligne |
@@ -32,5 +32,5 @@ pour des écrans qu'on ne connaît pas encore.
 ## Outils
 
 - **Dépôt git** : source de vérité (doc et code).
-- **Figma** : identité, design system, maquettes. Chaque fichier Figma est référencé dans `docs/design/`.
+- **Claude Design** (artifacts claude.ai) : identité, design system, maquettes. Chaque artifact est référencé dans `docs/design/`. Voir l'[ADR 0002](tech/adr/0002-outil-de-design.md).
 - **Claude Code** : une session par phase ou par chantier. `CLAUDE.md` donne le contexte à chaque nouvelle session.

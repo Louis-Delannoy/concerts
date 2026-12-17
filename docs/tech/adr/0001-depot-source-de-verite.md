@@ -27,4 +27,4 @@ qui ne partagent pas leur mémoire. Il faut un suivi clair, qui tienne quand le 
 
 - L'historique des décisions est versionné avec le code et relisible.
 - Le dépôt étant public, aucune donnée personnelle ne doit y entrer.
-- Les maquettes restent dans Figma : `docs/design/` en garde les liens et les décisions.
+- Les maquettes restent dans l'outil de design (voir ADR 0002) : `docs/design/` en garde les liens et les décisions.
