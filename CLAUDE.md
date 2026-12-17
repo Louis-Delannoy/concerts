@@ -20,6 +20,8 @@ il veut pratiquer tout le workflow produit (PO, PM, UX/UI, design system, dev).
 - Dans les PR, lier l'issue avec un mot-clé anglais (`Closes #12`) : GitHub ne reconnaît pas « Ferme ».
 - Éviter d'empiler les PR : au plus 2 PR ouvertes à la fois, à fusionner au fil de l'eau.
 - Un document soumis en PR porte le statut « accepté à la fusion de la PR » : fusionner vaut acceptation. Pendant la relecture, la PR fait foi.
+- Phase 3 (identité) : Louis fait une proposition avant Claude sur chaque livrable, au moins sur un point.
+- Les designs validés sont exportés en captures dans `docs/design/` : le dépôt reste la source de vérité.
 - Une décision structurante = un ADR dans `docs/tech/adr/` (ou `docs/produit/decisions/` pour le produit).
 - Le dépôt est **public** : aucune donnée personnelle (emails, vraies listes de concerts d'utilisateurs, secrets).
 

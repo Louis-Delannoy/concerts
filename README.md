@@ -6,7 +6,7 @@ Application web pour garder la trace des concerts qu'on a vus et de ceux qu'on v
 
 ## Où en est le projet
 
-Phase 1 — Cadrage. Le suivi est dans le [GitHub Project](../../projects) et les [milestones](../../milestones).
+Phase 3 — Identité (phases 1 et 2 terminées). Le suivi est dans le [GitHub Project](../../projects) et les [milestones](../../milestones).
 
 ## Le projet
 
