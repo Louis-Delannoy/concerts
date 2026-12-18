@@ -107,4 +107,7 @@ Critère de sortie de l'issue : la charte appliquée au carnet et à l'ajout. Tr
 - **Le mot bousculé et le mot droit** (réserve du [logo](logo.md)) : sur les écrans, seul le symbole apparaît, avec
   le titre de l'écran. La question reviendra pour l'écran d'accueil et la page publique.
 - **La texture trame** (moodboard) n'est pas encore utilisée. Elle reste réservée aux grands visuels, jamais sous du texte.
-- **Les captures** du canevas sont à exporter dans `docs/design/` (règle du dépôt), avec celles du moodboard.
+- **Les captures** de la charte sont dans [`captures/charte/`](captures/charte/) ; celles du moodboard et du logo
+  restent à exporter.
+- **Le favicon** se lit comme une main cornue dans l'en-tête du carnet : à redessiner (voir la
+  [revue de phase 3](../revues/phase-3-identite.md)).
