@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Moshstory">
-  <rect width="100" height="100" rx="22" fill="#141210"/>
-  <circle cx="50" cy="50" r="40" fill="#FF3D2E"/>
-  <path d="M43 76 L34 34 M57 76 L66 34" stroke="#141210" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <clipPath id="c"><rect width="100" height="100" rx="22"/></clipPath>
+  <g clip-path="url(#c)">
+  <rect width="100" height="100" fill="#141210"/>
+  <circle cx="50" cy="50" r="42" fill="#FF3D2E"/>
   <g fill="#141210">
-    <circle cx="34" cy="32" r="7"/><circle cx="66" cy="32" r="7"/><circle cx="50" cy="62" r="11"/>
-    <path d="M32 100 Q32 74 50 74 Q68 74 68 100 Z"/>
+    <circle cx="27" cy="66" r="10"/><circle cx="73" cy="66" r="10"/>
+    <path d="M9 100 Q9 79 27 79 Q45 79 45 100 Z"/><path d="M55 100 Q55 79 73 79 Q91 79 91 100 Z"/>
+    <circle cx="50" cy="55" r="13"/><path d="M28 100 Q28 71 50 71 Q72 71 72 100 Z"/>
+  </g>
   </g>
 </svg>

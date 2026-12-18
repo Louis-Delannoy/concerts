@@ -38,12 +38,23 @@ Le mot vient de la piste 2 : lettres bousculées, O rouge en écho au disque.
 | Élément | Fichier | Usage |
 |---------|---------|-------|
 | Symbole | [`logo/symbole.svg`](logo/symbole.svg) | Trois silhouettes devant le disque rouge. À partir de 96 px. |
-| Icône d'app | [`logo/icone.svg`](logo/icone.svg) | Une seule silhouette, bras en V, sur fond encre. Écran d'accueil, 48 à 512 px. |
-| Favicon | [`logo/favicon.svg`](logo/favicon.svg) | Version encore épaissie, sans les mains. Onglet du navigateur, 16 à 32 px. |
+| Icône d'app | [`logo/icone.svg`](logo/icone.svg) | La foule de dos : trois têtes et épaules, sans bras, devant le disque. Écran d'accueil, 48 à 512 px. |
+| Favicon | [`logo/favicon.svg`](logo/favicon.svg) | Même motif que l'icône. Onglet du navigateur, 16 à 32 px. |
 | Mot | Typographie | MOSHSTORY en Big Shoulders Display Black, lettres décalées et inclinées, O en rouge scène. |
 
-**Un logo se décline par taille, il ne se réduit pas** : en dessous de 96 px, trois personnes deviennent illisibles,
-on n'en garde qu'une, avec des traits plus épais.
+**Un logo se décline par taille, il ne se réduit pas** : en dessous de 96 px, les bras levés deviennent illisibles,
+on n'en garde que la foule : des têtes et des épaules, plus grosses.
+
+### Correction de l'icône et du favicon (revue de phase 3)
+
+La première version gardait une seule silhouette, bras en V. Dans l'en-tête du carnet, à 34 px, les deux bras autour
+de la tête se lisaient comme **une main cornue**, ce que la contrainte de départ écartait. Le défaut ne se voyait pas
+sur la planche du logo, où l'icône était montrée seule.
+
+Trois pistes ont été testées en situation (en-tête sombre et clair, onglet à 16 px, écran d'accueil) sur le
+[canevas](https://claude.ai/artifact/PPgXLcYS8Uc9FUapdfyA9J), planche « Correction · favicon » :
+la foule de dos, un poing levé, le M penché. **Louis a retenu la foule de dos**, pour l'icône comme pour le favicon :
+sans aucun bras, aucune lecture en main n'est possible, et c'est toujours le public vu de la fosse.
 
 ### Le mot bousculé
 
