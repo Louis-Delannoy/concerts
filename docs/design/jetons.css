@@ -1,0 +1,106 @@
+/*
+ * Jetons de design de Moshstory.
+ * Source unique : toute valeur d'interface vient d'ici. Documentation : jetons.md.
+ *
+ * Deux niveaux :
+ *   1. Primitives (--ms-c-*) : la palette brute. Jamais utilisées par un composant.
+ *   2. Sémantiques (--ms-fond, --ms-accent…) : un rôle, une valeur par thème. Les composants n'utilisent que celles-ci.
+ *
+ * Thème : sombre par défaut pour tout le monde. Le clair s'active avec data-theme="clair" sur <html>,
+ * depuis le menu. Le réglage clair/sombre du téléphone n'est pas suivi (décision de Louis).
+ */
+
+/* ---------- 1. Primitives ---------- */
+:root {
+  --ms-c-encre: #141210;        /* encre de sérigraphie */
+  --ms-c-encre-2: #1E1B18;
+  --ms-c-encre-3: #3A352F;
+  --ms-c-gris-chaud: #8C8478;
+  --ms-c-brun: #4A433B;
+  --ms-c-brun-2: #5A5148;
+  --ms-c-carton: #CFC5B3;
+  --ms-c-carton-2: #C9BBA0;
+  --ms-c-papier: #F2E8D5;       /* papier d'affiche */
+  --ms-c-papier-2: #FBF6EC;
+  --ms-c-rouge-scene: #FF3D2E;  /* fond dans les deux thèmes, texte en sombre seulement */
+  --ms-c-rouge-sombre: #B8231A; /* texte rouge sur fond clair (le rouge scène n'y fait que 2,9:1) */
+  --ms-c-jaune-passe: #F5C518;  /* fond seulement */
+}
+
+/* ---------- 2. Sémantiques : thème sombre (par défaut) ---------- */
+:root,
+[data-theme="sombre"] {
+  color-scheme: dark;                              /* contrôles natifs (cases, barres de défilement) en sombre */
+  --ms-fond: var(--ms-c-encre);                    /* fond de l'app */
+  --ms-surface: var(--ms-c-encre-2);               /* cartes, champs, lignes */
+  --ms-bordure: var(--ms-c-encre-3);               /* séparateurs, contours (décor) */
+  --ms-texte: var(--ms-c-papier);                  /* 15,4:1 sur fond */
+  --ms-texte-2: var(--ms-c-carton);                /* 10,9:1 sur fond */
+  --ms-discret: var(--ms-c-gris-chaud);            /* 5,1:1 sur fond, 4,6:1 sur surface */
+  --ms-accent: var(--ms-c-rouge-scene);            /* liens, texte rouge, champ actif. 5,3:1 */
+  --ms-accent-fond: var(--ms-c-rouge-scene);       /* bouton principal, bouton +, puce choisie, carte de rappel */
+  --ms-sur-accent: var(--ms-c-encre);              /* texte sur accent-fond. 5,3:1. Jamais papier (2,9:1) */
+  --ms-passe: var(--ms-c-jaune-passe);             /* fond de l'à venir */
+  --ms-sur-passe: var(--ms-c-encre);               /* texte sur passe. 11,5:1 */
+  --ms-focus: var(--ms-c-rouge-scene);             /* anneau de focus clavier */
+}
+
+/* ---------- 2. Sémantiques : thème clair ---------- */
+[data-theme="clair"] {
+  color-scheme: light;
+  --ms-fond: var(--ms-c-papier);
+  --ms-surface: var(--ms-c-papier-2);
+  --ms-bordure: var(--ms-c-carton-2);
+  --ms-texte: var(--ms-c-encre);                   /* 15,4:1 */
+  --ms-texte-2: var(--ms-c-brun);                  /* 8,0:1 */
+  --ms-discret: var(--ms-c-brun-2);                /* 6,4:1 sur fond, 7,2:1 sur surface */
+  --ms-accent: var(--ms-c-rouge-sombre);           /* 5,3:1 sur fond, 5,9:1 sur surface */
+  --ms-accent-fond: var(--ms-c-rouge-scene);
+  --ms-sur-accent: var(--ms-c-encre);
+  --ms-passe: var(--ms-c-jaune-passe);
+  --ms-sur-passe: var(--ms-c-encre);
+  --ms-focus: var(--ms-c-rouge-sombre);
+}
+
+/* ---------- Typographie, espacements, formes (identiques dans les deux thèmes) ---------- */
+:root {
+  /* Familles */
+  --ms-police-affiche: "Big Shoulders Display", Impact, sans-serif; /* titres, dates, chiffres ; jamais sous 20 px */
+  --ms-police-texte: "Barlow", system-ui, sans-serif;               /* tout le reste */
+
+  /* Les 8 styles de la charte, en raccourci `font` : graisse taille/interligne famille.
+     Les styles « capitales » ajoutent text-transform: uppercase et leur interlettrage. */
+  --ms-type-affiche: 900 56px/0.9 var(--ms-police-affiche);        /* capitales */
+  --ms-type-titre-1: 900 40px/1 var(--ms-police-affiche);          /* capitales */
+  --ms-type-titre-2: 800 28px/1.1 var(--ms-police-affiche);
+  --ms-type-titre-3: 800 20px/1.2 var(--ms-police-affiche);        /* capitales */
+  --ms-type-corps-fort: 600 17px/1.3 var(--ms-police-texte);
+  --ms-type-corps: 400 16px/1.45 var(--ms-police-texte);           /* 16 px minimum dans un champ */
+  --ms-type-secondaire: 400 14px/1.4 var(--ms-police-texte);       /* couleur texte-2 */
+  --ms-type-etiquette: 600 13px/1.2 var(--ms-police-texte);        /* capitales, couleur texte-2 */
+  --ms-interlettre-titre-3: 0.04em;
+  --ms-interlettre-etiquette: 0.12em;
+
+  /* Espacements, par pas de 4 (le nombre est le multiple de 4) */
+  --ms-espace-1: 4px;
+  --ms-espace-2: 8px;
+  --ms-espace-3: 12px;
+  --ms-espace-4: 16px;
+  --ms-espace-6: 24px;
+  --ms-espace-8: 32px;
+  --ms-espace-12: 48px;
+
+  /* Formes : ce qui se touche est rond, ce qui se lit est carré */
+  --ms-rayon-carre: 4px;     /* cartes, champs, lignes */
+  --ms-rayon-pilule: 999px;  /* boutons, puces, badges, segments */
+
+  /* Tailles */
+  --ms-cible: 44px;          /* zone tactile minimale */
+  --ms-champ: 48px;          /* hauteur des champs et des boutons principaux */
+  --ms-bouton-plus: 64px;
+  --ms-icone: 24px;          /* grille des icônes */
+
+  /* Traits */
+  --ms-trait-fin: 1px;       /* contours, séparateurs */
+  --ms-trait-epais: 2px;     /* bouton secondaire, champ actif, focus, icônes */
+}

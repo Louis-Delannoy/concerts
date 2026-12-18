@@ -4,59 +4,82 @@
 - Date : 2026-12-18
 - Issue : #38
 - Source : [charte](charte.md), [inventaire des composants](inventaire-composants.md)
-- Fichier : [`jetons.tokens.json`](jetons.tokens.json)
+- Fichier : [`jetons.css`](jetons.css)
 
 ## Ce qu'est un jeton
 
-Un **jeton de design** (*design token*) est une décision de design nommée et stockée comme une donnée :
-« l'accent vaut #FF3D2E en sombre ». Les maquettes, puis le code, utilisent le nom, jamais la valeur.
+Un **jeton de design** (*design token*) est une décision de design nommée : « l'accent vaut #FF3D2E en sombre ».
+Les maquettes, puis le code, utilisent le nom, jamais la valeur.
 
 On y gagne :
 - **une seule source** : changer une couleur se fait à un endroit, et tout suit ;
 - **des thèmes gratuits** : le thème clair n'est qu'un autre jeu de valeurs pour les mêmes noms ;
 - **un langage commun** entre design et code : « texte-2 sur surface » se dit pareil sur le canevas et dans le CSS.
 
-## Format : DTCG
+## Format : des variables CSS (décision de Louis)
 
-Le fichier suit le format du **Design Tokens Community Group** (DTCG, groupe de travail du W3C), le standard que lisent
-les outils de design et de conversion. Chaque jeton a une valeur (`$value`), un type (`$type`) et, si utile,
-une description (`$description`). Un jeton peut pointer vers un autre : `"{color.encre}"` est un **alias**.
+Les jetons sont écrits directement en **variables CSS** (*custom properties*), dans un seul fichier.
 
-Choisir un standard plutôt qu'un format maison garde la porte ouverte : en phase 6, l'outil de conversion sera
-choisi avec la stack, et il saura lire ce fichier sans réécriture.
+Deux formats étaient possibles :
 
-Deux écarts assumés, pour la lisibilité : les couleurs sont écrites en hexadécimal (forme courte acceptée par les
-outils), et les capitales des titres sont notées dans la description (le standard n'a pas de champ pour la casse).
+| Format | Pour | Contre |
+|--------|------|--------|
+| **Variables CSS** (retenu) | Natif : le navigateur les lit sans outil ni étape de conversion. Les thèmes marchent avec un simple attribut. Le fichier sert tel quel en phase 7. | Une app native (iOS, Android) ne lit pas le CSS : il faudrait alors convertir. |
+| JSON au format DTCG (W3C) | Une source pour plusieurs plateformes et pour les outils de design ; facile à traiter par programme. | Demande un outil de conversion, donc un choix technique et une dépendance de plus. |
 
-## Trois niveaux
+Moshstory est une web app : aucun des besoins qui justifient le JSON ne se pose aujourd'hui. Si une app native arrive un
+jour, convertir ce fichier en JSON sera simple, puisque les noms et les valeurs ne changent pas.
 
-| Niveau | Groupe | Exemple | Qui l'utilise |
-|--------|--------|---------|---------------|
-| **Primitives** | `color` | `color.rouge-scene` = #FF3D2E | Les jetons de thème, personne d'autre |
-| **Sémantiques** | `theme.sombre`, `theme.clair` | `theme.sombre.accent` → `color.rouge-scene` | Les composants et les écrans |
-| **Composants** | — | (`bouton.fond` → `theme.*.accent-fond`) | Pas encore : on les ajoutera si un composant en a besoin |
+## Deux niveaux
 
-La règle qui compte : **un écran n'utilise jamais une primitive**. Il dit « accent », pas « rouge scène ». C'est ce qui
-permet au thème clair de remplacer le rouge du texte par `rouge-sombre` sans toucher aux écrans.
+| Niveau | Préfixe | Exemple | Qui l'utilise |
+|--------|---------|---------|---------------|
+| **Primitives** | `--ms-c-` | `--ms-c-rouge-scene: #FF3D2E` | Les jetons sémantiques, personne d'autre |
+| **Sémantiques** | `--ms-` | `--ms-accent: var(--ms-c-rouge-scene)` | Les composants et les écrans |
 
-On s'arrête à deux niveaux pour l'instant. Un troisième niveau par composant est utile dans les grands design systems,
-où plusieurs équipes personnalisent les mêmes composants ; pour 42 composants et deux thèmes, il ajouterait des
-noms sans ajouter de décisions.
+La règle qui compte : **un composant n'utilise jamais une primitive**. Il dit `var(--ms-accent)`, pas
+`var(--ms-c-rouge-scene)`. C'est ce qui permet au thème clair de passer le texte rouge en rouge sombre sans toucher
+aux composants.
+
+Un troisième niveau, des jetons par composant (`--ms-bouton-fond`), est utile dans les grands design systems où
+plusieurs équipes personnalisent les mêmes composants. Pour 42 composants et deux thèmes, il ajouterait des noms sans
+ajouter de décisions : on ne le crée pas.
+
+Le préfixe `ms` (Moshstory) évite qu'une variable entre en collision avec celle d'une bibliothèque.
+
+## Thèmes
+
+**Sombre pour tout le monde, à la première ouverture** (décision de Louis), fidèle au « sombre d'abord » du moodboard.
+
+- Le thème sombre est défini sur `:root` : il s'applique sans rien faire.
+- Le clair s'active avec `data-theme="clair"` sur la balise `<html>`, depuis le menu.
+- Le réglage clair ou sombre du téléphone n'est pas suivi.
+- Chaque thème déclare aussi `color-scheme`, pour que les contrôles natifs du navigateur (cases à cocher, barres de
+  défilement) prennent la bonne teinte.
 
 ## Ce que contient le fichier
 
-| Groupe | Contenu |
-|--------|---------|
-| `color` | 13 primitives : encres, gris, papiers, rouge scène, rouge sombre, jaune passe |
-| `theme.sombre`, `theme.clair` | 12 rôles chacun : fond, surface, bordure, texte, texte-2, discret, accent, accent-fond, sur-accent, passe, sur-passe, focus |
-| `font` | 2 familles (affiche, texte), 4 graisses |
-| `typography` | Les 8 styles de la charte : affiche, titre-1 à titre-3, corps-fort, corps, secondaire, étiquette |
-| `space` | 4, 8, 12, 16, 24, 32, 48 px (nommés par multiple de 4 : `space.4` = 16 px) |
-| `radius` | carré (4), pilule (999), icône (22) |
-| `size` | cible tactile (44), champ (48), bouton + (64), icône (24) |
-| `border` | fin (1), épais (2) |
+| Groupe | Variables |
+|--------|-----------|
+| Primitives | 13 couleurs : encres, gris, papiers, rouge scène, rouge sombre, jaune passe |
+| Sémantiques, par thème | 12 rôles : `fond`, `surface`, `bordure`, `texte`, `texte-2`, `discret`, `accent`, `accent-fond`, `sur-accent`, `passe`, `sur-passe`, `focus` |
+| Typographie | 2 familles ; les 8 styles de la charte en raccourci `font` (`--ms-type-titre-1`…) ; 2 interlettrages |
+| Espacements | `--ms-espace-1` à `--ms-espace-12` : 4 à 48 px, le nombre est le multiple de 4 |
+| Formes | `--ms-rayon-carre` (4 px), `--ms-rayon-pilule` |
+| Tailles | cible tactile (44), champ (48), bouton + (64), icône (24) |
+| Traits | fin (1 px), épais (2 px) |
 
-### Les nouveaux rôles
+Exemple d'usage, pour un titre d'écran :
+
+```css
+h1 {
+  font: var(--ms-type-titre-1);
+  text-transform: uppercase;
+  color: var(--ms-texte);
+}
+```
+
+### Les rôles ajoutés à la charte
 
 La charte avait 8 couleurs par thème. Les composants de l'[inventaire](inventaire-composants.md) en demandent 4 de plus :
 
@@ -67,24 +90,11 @@ La charte avait 8 couleurs par thème. Les composants de l'[inventaire](inventai
 - **`focus`** : l'anneau qui montre où l'on est au clavier. Exigence d'accessibilité (WCAG 2.4.7), absente des
   wireframes.
 
-## Thème par défaut
-
-**Sombre pour tout le monde, à la première ouverture** (décision de Louis), fidèle au « sombre d'abord » du moodboard.
-Le thème clair se choisit dans le menu. L'app ne suit pas le réglage clair ou sombre du téléphone.
-
 ## Vérification
 
-Avant la PR, un script jetable a vérifié le fichier :
-- **tous les alias pointent vers un jeton qui existe** ;
-- **toutes les paires de texte passent WCAG AA** (4,5:1) dans les deux thèmes, sur `fond` comme sur `surface`.
+Avant la PR, un script jetable a lu le fichier et vérifié :
+- **qu'aucune variable n'en appelle une qui n'existe pas** ;
+- **que toutes les paires de texte passent WCAG AA** (4,5:1) dans les deux thèmes, sur `fond` comme sur `surface`.
   La plus juste : `discret` sur `surface` en sombre, 4,6:1. L'anneau de focus dépasse 5:1 (3:1 requis).
 
-Ce contrôle a vocation à devenir automatique : un test qui tourne à chaque modification des jetons (voir plus bas).
-
-## Reporté en phase 6
-
-**La conversion en variables CSS** (`--ms-accent: #FF3D2E`) et son outil (script maison, Style Dictionary…) sont des
-choix techniques. Ils se décident avec la stack, en ADR, comme le prévoit le [processus](../process.md). Même chose
-pour le test automatique des contrastes, qui ira dans la CI. Remarque de Louis pendant ce livrable.
-
-En attendant, les canevas Claude Design utilisent les valeurs du fichier, recopiées à la main.
+Faire tourner ce contrôle automatiquement à chaque modification (dans la CI) sera un choix de la phase 6.
