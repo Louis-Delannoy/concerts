@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Moshstory">
+  <circle cx="50" cy="50" r="40" fill="#FF3D2E"/>
+  <g stroke="#141210" stroke-linecap="round" fill="none">
+    <path d="M23 80 L18 52 M35 80 L40 54 M65 80 L60 54 M77 80 L82 52" stroke-width="5"/>
+    <path d="M43 74 L36 34 M57 74 L64 34" stroke-width="6"/>
+  </g>
+  <g fill="#141210">
+    <circle cx="18" cy="51" r="4"/><circle cx="40" cy="53" r="4"/><circle cx="60" cy="53" r="4"/><circle cx="82" cy="51" r="4"/>
+    <circle cx="36" cy="33" r="4.5"/><circle cx="64" cy="33" r="4.5"/>
+    <circle cx="29" cy="72" r="7"/><circle cx="71" cy="72" r="7"/><circle cx="50" cy="62" r="8.5"/>
+    <path d="M17 100 Q17 81 29 81 Q41 81 41 100 Z"/><path d="M59 100 Q59 81 71 81 Q83 81 83 100 Z"/><path d="M35 100 Q35 73 50 73 Q65 73 65 100 Z"/>
+  </g>
+</svg>
