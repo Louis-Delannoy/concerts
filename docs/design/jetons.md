@@ -62,7 +62,7 @@ Le préfixe `ms` (Moshstory) évite qu'une variable entre en collision avec cell
 | Groupe | Variables |
 |--------|-----------|
 | Primitives | 13 couleurs : encres, gris, papiers, rouge scène, rouge sombre, jaune passe |
-| Sémantiques, par thème | 12 rôles : `fond`, `surface`, `bordure`, `texte`, `texte-2`, `discret`, `accent`, `accent-fond`, `sur-accent`, `passe`, `sur-passe`, `focus` |
+| Sémantiques, par thème | 13 rôles : `fond`, `surface`, `bordure`, `texte`, `texte-2`, `discret`, `accent`, `accent-fond`, `sur-accent`, `passe`, `sur-passe`, `focus`, `voile` |
 | Typographie | 2 familles ; les 8 styles de la charte en raccourci `font` (`--ms-type-titre-1`…) ; 2 interlettrages |
 | Espacements | `--ms-espace-1` à `--ms-espace-12` : 4 à 48 px, le nombre est le multiple de 4 |
 | Formes | `--ms-rayon-carre` (4 px), `--ms-rayon-pilule` |
@@ -81,7 +81,7 @@ h1 {
 
 ### Les rôles ajoutés à la charte
 
-La charte avait 8 couleurs par thème. Les composants de l'[inventaire](inventaire-composants.md) en demandent 4 de plus :
+La charte avait 8 couleurs par thème. Les composants de l'[inventaire](inventaire-composants.md) en demandent 5 de plus :
 
 - **`accent` et `accent-fond` sont séparés.** En sombre, les deux valent rouge scène. En clair, le texte rouge passe
   au rouge sombre, mais le fond des boutons reste rouge scène. Un seul jeton ne pouvait pas dire les deux.
@@ -89,6 +89,9 @@ La charte avait 8 couleurs par thème. Les composants de l'[inventaire](inventai
   « jamais de papier sur rouge » devient un jeton, pas un souvenir.
 - **`focus`** : l'anneau qui montre où l'on est au clavier. Exigence d'accessibilité (WCAG 2.4.7), absente des
   wireframes.
+- **`voile`** (ajouté avec les [composants composés](composants-composes.md)) : l'encre à 60 % qui assombrit l'écran
+  derrière un panneau. Même valeur dans les deux thèmes : un voile assombrit toujours. Décision de Louis : un jeton
+  plutôt qu'une valeur en dur, pour que les planches n'en aient aucune.
 
 ## Vérification
 

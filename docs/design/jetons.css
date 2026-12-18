@@ -15,6 +15,7 @@
   --ms-c-encre: #141210;        /* encre de sérigraphie */
   --ms-c-encre-2: #1E1B18;
   --ms-c-encre-3: #3A352F;
+  --ms-c-encre-60: rgb(20 18 16 / 0.6); /* encre à 60 %, pour les voiles */
   --ms-c-gris-chaud: #8C8478;
   --ms-c-brun: #4A433B;
   --ms-c-brun-2: #5A5148;
@@ -43,6 +44,7 @@
   --ms-passe: var(--ms-c-jaune-passe);             /* fond de l'à venir */
   --ms-sur-passe: var(--ms-c-encre);               /* texte sur passe. 11,5:1 */
   --ms-focus: var(--ms-c-rouge-scene);             /* anneau de focus clavier */
+  --ms-voile: var(--ms-c-encre-60);                /* derrière un panneau ; même valeur en clair */
 }
 
 /* ---------- 2. Sémantiques : thème clair ---------- */
